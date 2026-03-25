@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDFExtracter – Upload &amp; Convert</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo">
+        <span class="logo-icon">📄</span> PDFExtracter
+      </h1>
+      <p class="tagline">Extract text &amp; tables from PDFs and images into Word or Excel</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="alerts">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <section class="card upload-card">
+      <h2>Upload Your File</h2>
+      <p class="hint">
+        Supported formats: <strong>PDF</strong>, JPEG, PNG, TIFF, BMP, WEBP<br />
+        Maximum file size: <strong>50 MB</strong>
+      </p>
+
+      <form id="uploadForm" action="{{ url_for('convert') }}" method="post" enctype="multipart/form-data" novalidate>
+
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="fileInput" name="file"
+                 accept=".pdf,.jpg,.jpeg,.png,.tiff,.tif,.bmp,.webp"
+                 class="file-input" />
+          <label for="fileInput" class="drop-label">
+            <span class="drop-icon">☁️</span>
+            <span class="drop-text">Drag &amp; drop a file here, or click to browse</span>
+            <span class="drop-selected" id="dropSelected"></span>
+          </label>
+        </div>
+
+        <div class="output-selector">
+          <label class="output-label">Convert to:</label>
+          <div class="output-options">
+            <label class="option-card" id="optWord">
+              <input type="radio" name="output" value="word" checked />
+              <span class="option-icon">📝</span>
+              <span class="option-name">Word (.docx)</span>
+            </label>
+            <label class="option-card" id="optExcel">
+              <input type="radio" name="output" value="excel" />
+              <span class="option-icon">📊</span>
+              <span class="option-name">Excel (.xlsx)</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-convert" id="convertBtn">
+          <span class="btn-text">Convert &amp; Download</span>
+          <span class="btn-spinner hidden" id="spinner">⏳</span>
+        </button>
+      </form>
+    </section>
+
+    <section class="card features-card">
+      <h2>How It Works</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <div>
+            <strong>Upload</strong> – Select or drag your PDF or image file.
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div>
+            <strong>Extract</strong> – The engine parses text, tables and formatting.
+            Scanned pages are processed automatically with OCR.
+          </div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div>
+            <strong>Download</strong> – Choose Word or Excel and get your file instantly.
+          </div>
+        </li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>PDFExtracter &copy; 2025 &mdash; Powered by pdfplumber, PyMuPDF &amp; Tesseract OCR</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
